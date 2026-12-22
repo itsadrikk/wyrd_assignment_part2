@@ -1,26 +1,22 @@
-/* ==========================================================
-   Lumen Hub design tokens
-   Light is the default. [data-theme="dark"] overrides colours only.
-   ========================================================== */
 :root{
-  /* Surfaces and text */
+
   --c-bg:#F6F6F3;--c-surface:#fff;--c-hover:#EFEFEB;--c-border:#E3E3DD;--c-text:#1B1B19;--c-muted:#6B6B65;
-  /* Accent */
+
   --c-primary:#2B5FD9;--c-primary-hover:#224EB5;--c-on-accent:#fff;
-  /* Status */
+
   --c-success:#2E7D4F;--c-success-bg:#E7F4EC;
   --c-warning:#A35F00;--c-warning-bg:#FDF2DE;
   --c-danger:#B42318;--c-danger-bg:#FDE8E6;
   --c-info-bg:#E8EFFC;--c-neutral-bg:#EEEEEA;
-  /* Module accents */
+
   --c-projects:#2B5FD9;--c-clients:#0F8A7A;--c-finance:#8A6D0B;--c-hiring:#7A4FC2;--c-sales:#C2410C;
-  /* Type */
+
   --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --t-xs:12px;--t-sm:14px;--t-base:16px;--t-lg:20px;--t-xl:24px;--t-2xl:32px;
   --lh-tight:1.25;--lh-base:1.5;
-  /* Space (4px base) */
+
   --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-6:24px;--s-8:32px;--s-12:48px;
-  /* Shape, elevation, focus, motion */
+
   --r:8px;--r-pill:999px;--control-h:34px;
   --shadow:0 1px 2px rgba(0,0,0,.06);
   --ring:0 0 0 3px rgba(43,95,217,.35);
@@ -40,7 +36,7 @@
   color-scheme:dark;
 }
 
-/* Base */
+
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;font:400 var(--t-base)/var(--lh-base) var(--font);color:var(--c-text);background:var(--c-bg)}
 a{color:var(--c-primary);text-underline-offset:3px}
@@ -57,7 +53,7 @@ code{font:var(--t-xs)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
   body,.sidebar,.topbar,.card,.input,.nav-link,.btn,.tab,.seg button{transition:background-color var(--ease),color var(--ease),border-color var(--ease)}
 }
 
-/* Layout */
+
 .shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
 .sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-4);background:var(--c-surface);border-right:1px solid var(--c-border)}
 .brand{font-weight:700;font-size:var(--t-lg);padding:var(--s-2) var(--s-3) var(--s-4)}
@@ -83,7 +79,7 @@ code{font:var(--t-xs)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .space{display:flex;align-items:center;gap:var(--s-2);margin:var(--s-1) 0;font-size:var(--t-xs);color:var(--c-muted)}
 .space>span:first-child{height:8px;background:var(--c-primary);border-radius:2px}
 
-/* Buttons */
+
 .btn{display:inline-flex;align-items:center;gap:var(--s-2);min-height:var(--control-h);padding:0 var(--s-4);border:1px solid transparent;border-radius:var(--r);font:inherit;font-size:var(--t-sm);font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn--primary{background:var(--c-primary);color:var(--c-on-accent)}
@@ -96,7 +92,7 @@ code{font:var(--t-xs)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .btn--danger:hover{filter:brightness(.94)}
 .btn--sm{min-height:26px;padding:0 var(--s-3);font-size:var(--t-xs)}
 
-/* Inputs */
+
 .input{width:100%;min-height:var(--control-h);padding:0 var(--s-3);border:1px solid var(--c-border);border-radius:var(--r);background:var(--c-surface);color:var(--c-text);font:inherit;font-size:var(--t-sm)}
 .input:hover{border-color:var(--c-muted)}
 .input:focus-visible{outline:none;border-color:var(--c-primary);box-shadow:var(--ring)}
@@ -104,7 +100,7 @@ code{font:var(--t-xs)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .field{display:grid;gap:var(--s-1)}
 .field label{font-size:var(--t-xs);font-weight:600;color:var(--c-muted)}
 
-/* Theme switch (segmented control) */
+
 .seg{display:inline-flex;height:var(--control-h);border:1px solid var(--c-border);border-radius:var(--r);background:var(--c-surface)}
 .seg button{padding:0 var(--s-3);border:0;background:none;color:var(--c-muted);font:inherit;font-size:var(--t-xs);font-weight:500;cursor:pointer}
 .seg button+button{border-left:1px solid var(--c-border)}
@@ -113,36 +109,40 @@ code{font:var(--t-xs)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .seg button:hover{color:var(--c-text);background:var(--c-hover)}
 .seg button[aria-pressed="true"]{background:var(--c-info-bg);color:var(--c-primary);font-weight:600}
 
-/* Status tags */
+
 .tag{display:inline-flex;align-items:center;height:22px;padding:0 var(--s-2);border-radius:var(--r-pill);background:var(--c-neutral-bg);color:var(--c-text);font-size:var(--t-xs);font-weight:600;white-space:nowrap}
 .tag--info{background:var(--c-info-bg);color:var(--c-primary)}
 .tag--success{background:var(--c-success-bg);color:var(--c-success)}
 .tag--warning{background:var(--c-warning-bg);color:var(--c-warning)}
 .tag--danger{background:var(--c-danger-bg);color:var(--c-danger)}
 
-/* Cards */
+
 .card{min-width:0;padding:var(--s-4) var(--s-6);background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r);box-shadow:var(--shadow)}
 .card--quote{border-left:4px solid var(--c-primary)}
 .quote{margin:var(--s-2) 0 var(--s-3);font-size:var(--t-lg);line-height:1.4}
 
-/* Table rows: a divider between rows only, never above the first one */
-.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto auto;align-items:center;gap:var(--s-4);padding:var(--s-3) 0;font-size:var(--t-sm)}
+
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:var(--s-4);row-gap:var(--s-1);align-items:center;padding:var(--s-3) 0;font-size:var(--t-sm)}
+.row>:nth-child(1){grid-column:1;grid-row:1}
+.row>:nth-child(2){grid-column:1;grid-row:2}
+.row>:nth-child(3){grid-column:2;grid-row:1 / span 2}
+.row>:nth-child(4){grid-column:3;grid-row:1 / span 2}
 .row+.row{border-top:1px solid var(--c-border)}
 .row strong{font-weight:600}
 .row .muted{overflow-wrap:anywhere}
 
-/* Tabs: the active tab is marked with an inset bar so nothing is clipped */
+
 .tabs{display:flex;gap:var(--s-1);margin-bottom:var(--s-4);border-bottom:1px solid var(--c-border);overflow-x:auto;scrollbar-width:none}
 .tab{flex:none;padding:var(--s-2) var(--s-3);border:0;background:none;color:var(--c-muted);font:inherit;font-size:var(--t-sm);cursor:pointer}
 .tab:hover{color:var(--c-text)}
 .tab[aria-selected="true"]{color:var(--c-text);font-weight:600;box-shadow:inset 0 -2px 0 var(--c-primary)}
 
-/* Empty state */
+
 .empty{display:grid;justify-items:center;gap:var(--s-2);padding:var(--s-8) var(--s-4);border:1px dashed var(--c-border);border-radius:var(--r);text-align:center;color:var(--c-muted)}
 .empty strong{color:var(--c-text);font-weight:600}
 .empty p{margin:0}
 
-/* Alerts: a coloured bar on the left shows the tone */
+
 .alert{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-2);padding:var(--s-3) var(--s-4);border-radius:var(--r);font-size:var(--t-sm);box-shadow:inset 3px 0 0 var(--c-muted)}
 .alert a{font-weight:600}
 .alert--info{background:var(--c-info-bg);box-shadow:inset 3px 0 0 var(--c-primary)}
@@ -150,13 +150,13 @@ code{font:var(--t-xs)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .alert--warning{background:var(--c-warning-bg);box-shadow:inset 3px 0 0 var(--c-warning)}
 .alert--danger{background:var(--c-danger-bg);box-shadow:inset 3px 0 0 var(--c-danger)}
 
-/* Colour swatches (design system page) */
+
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s-3)}
 .swatch{overflow:hidden;border:1px solid var(--c-border);border-radius:var(--r);background:var(--c-surface);font-size:var(--t-xs)}
 .swatch i{display:block;height:48px}
 .swatch span{display:block;padding:var(--s-2)}
 
-/* Small screens: sidebar becomes a scrolling top strip, columns stack */
+
 @media (max-width:800px){
   .shell{grid-template-columns:minmax(0,1fr)}
   .sidebar{position:static;height:auto;flex-direction:row;align-items:center;gap:var(--s-1);padding:var(--s-2) var(--s-3);overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--c-border)}
@@ -166,5 +166,6 @@ code{font:var(--t-xs)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
   .topbar{padding:var(--s-3) var(--s-4)}
   .view{padding:var(--s-4)}
   .cols{grid-template-columns:minmax(0,1fr)}
-  .row{grid-template-columns:minmax(0,1fr);gap:var(--s-2)}
+  .row{grid-template-columns:minmax(0,1fr);row-gap:var(--s-2)}
+  .row>:nth-child(n){grid-column:1;grid-row:auto}
 }
