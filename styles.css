@@ -1,4 +1,3 @@
-/* Design tokens: light theme (default) */
 :root{
   --c-bg:#F6F6F3;--c-surface:#fff;--c-border:#E3E3DD;--c-text:#1B1B19;--c-muted:#6B6B65;
   --c-primary:#2B5FD9;--c-primary-hover:#224EB5;--c-on-accent:#fff;
@@ -12,7 +11,6 @@
   --r:8px;--shadow:0 1px 2px rgba(0,0,0,.06);
   color-scheme:light;
 }
-/* Dark theme: same token names, different values */
 [data-theme="dark"]{
   --c-bg:#121314;--c-surface:#1C1E21;--c-border:#2E3136;--c-text:#ECECEA;--c-muted:#9A9AA0;
   --c-primary:#6E93F0;--c-primary-hover:#8FAEF5;--c-on-accent:#0E1115;

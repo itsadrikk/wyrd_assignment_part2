@@ -47,7 +47,6 @@ function salesPage() {
   return `<h1>Sales</h1><p class="muted">Open deals</p>${C.list(rows, 'No open deals', 'The pipeline is empty.')}`;
 }
 
-// The call brief: one page that pulls from every module this role can see.
 function clientPage(id) {
   const c = cl(id);
   if (!c) return C.empty('Client not found', 'Check the link or pick a client from the list.');
@@ -80,7 +79,6 @@ function clientPage(id) {
     </div>`;
 }
 
-// The design system page: every token and component, shown live.
 function designPage() {
   const colors = [['Background', '--c-bg'], ['Surface', '--c-surface'], ['Border', '--c-border'], ['Text', '--c-text'], ['Muted', '--c-muted'], ['Primary', '--c-primary'], ['Success', '--c-success'], ['Warning', '--c-warning'], ['Danger', '--c-danger'], ['Projects', '--c-projects'], ['Clients', '--c-clients'], ['Finance', '--c-finance'], ['Hiring', '--c-hiring'], ['Sales', '--c-sales']];
   const type = [['Display 32', 'var(--t-2xl)'], ['Heading 24', 'var(--t-xl)'], ['Subheading 20', 'var(--t-lg)'], ['Body 16', 'var(--t-base)'], ['Small 14', 'var(--t-sm)'], ['Caption 12', 'var(--t-xs)']];
@@ -101,7 +99,6 @@ function designPage() {
   </div>`;
 }
 
-// Start the app
 $('#role').innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === role ? ' selected' : ''}>${r.label}</option>`).join('');
 $('#role').onchange = e => { role = e.target.value; try { localStorage.setItem('role', role); } catch (err) {} route(); };
 document.addEventListener('click', e => { const t = e.target.closest('[data-tab]'); if (t) { tabState[seg] = t.dataset.tab; route(); } });

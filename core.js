@@ -10,7 +10,7 @@ const can = m => ROLES[role].modules.includes(m);
 const cl = id => CLIENTS.find(c => c.id === id);
 const cname = id => cl(id)?.name ?? '';
 
-// Design system components. Every screen is built from these.
+
 const C = {
   tag: (t, tone = '') => `<span class="tag${tone ? ' tag--' + tone : ''}">${esc(t)}</span>`,
   wait: w => w === 'us' ? C.tag('Waiting on us', 'warning') : C.tag('Waiting on client', 'info'),
@@ -23,7 +23,7 @@ const C = {
   list: (rows, t, d) => rows.length ? `<div class="card">${rows.join('')}</div>` : C.empty(t, d)
 };
 
-// Everything open across the app, limited to the modules this role can see.
+
 function items() {
   const out = [];
   const add = (m, c, title, next, w, link, due) => { if (can(m)) out.push({ m, c, title, next, w, link, due }); };
@@ -65,7 +65,7 @@ function route() {
   $('#view').innerHTML = html;
 }
 
-// Theme: light or dark, remembered in the browser. Defaults to the system setting.
+
 let theme = 'light';
 try { theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
 function applyTheme(t) {

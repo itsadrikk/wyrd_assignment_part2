@@ -1,4 +1,4 @@
-// Sample data. The demo clock is fixed so the sample dates stay consistent.
+
 const DEMO_NOW = new Date('2026-12-22T09:50:00');
 const NEXT_CALL = { client: 'harbor-health', with: 'Dana Whitfield', minutes: 10 };
 
@@ -10,7 +10,7 @@ const MODULES = {
   sales:    { label: 'Sales',    color: 'var(--c-sales)' }
 };
 
-// Roles decide which modules a person sees. Editors only get Projects and Clients.
+
 const ROLES = {
   admin:     { label: 'Admin',     modules: ['projects', 'clients', 'finance', 'hiring', 'sales'] },
   editor:    { label: 'Editor',    modules: ['projects', 'clients'] },
@@ -26,7 +26,7 @@ const CLIENTS = [
     contact: { name: 'Marcus Bell', role: 'CTO' } }
 ];
 
-// waitingOn is either 'us' (our move) or 'client' (their move). Every module uses it.
+
 const PROJECTS = [
   { id: 'p1', client: 'harbor-health', name: 'Homepage redesign', status: 'Review', due: '2027-01-08', waitingOn: 'us', next: 'Send revised mockups with the new copy' },
   { id: 'p2', client: 'harbor-health', name: 'Patient portal copy', status: 'In progress', due: '2027-01-20', waitingOn: 'client', next: 'Legal sign-off from Dana' },
@@ -51,7 +51,7 @@ const DEALS = [
   { id: 'd3', client: 'pilot-labs', name: 'Analytics expansion', value: 41000, stage: 'Negotiation', close: '2027-02-10', waitingOn: 'client', next: 'Confirm seat count' }
 ];
 
-// Oldest first. If the last message in a thread is from the client, we owe a reply.
+
 const MESSAGES = [
   { client: 'harbor-health', from: 'us', who: 'Jordan Lee', at: '2026-12-18T11:20', text: 'The copy deck is in your inbox. Let us know what the board thinks.' },
   { client: 'harbor-health', from: 'client', who: 'Dana Whitfield', at: '2026-12-21T16:42', text: 'Can we see the revised homepage mockups before Thursday? The board wants to review them, and legal sent late copy changes we need to fit in.' }
