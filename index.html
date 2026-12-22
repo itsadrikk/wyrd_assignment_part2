@@ -12,8 +12,14 @@
   <div class="main">
     <header class="topbar">
       <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
-      <label class="sr" for="role">Role</label>
-      <select class="input input--sm" id="role"></select>
+      <div class="topbar-right">
+        <label class="sr" for="role">Role</label>
+        <select class="input input--sm" id="role"></select>
+        <div class="seg" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
     </header>
     <main class="view" id="view"></main>
   </div>

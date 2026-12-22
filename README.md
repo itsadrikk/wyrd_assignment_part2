@@ -22,3 +22,4 @@ Open `index.html` in a browser, or run `npx serve .` in this folder.
 - GitHub Pages: Settings, Pages, deploy from the `main` branch, root folder.
 - Netlify: drag this folder onto app.netlify.com/drop.
 - Vercel: import the repo, framework preset "Other", no build command.
+- Light and dark themes: the Light/Dark switch sits in the top right. The choice is saved in the browser and defaults to the system setting.

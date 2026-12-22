@@ -64,3 +64,19 @@ function route() {
   $('#crumbs').innerHTML = parts.map(([h, l], i) => `${i ? ' / ' : ''}<a href="${h}">${esc(l)}</a>`).join('');
   $('#view').innerHTML = html;
 }
+
+// Theme: light or dark, remembered in the browser. Defaults to the system setting.
+let theme = 'light';
+try { theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+function applyTheme(t) {
+  theme = t;
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-theme-set]');
+  if (!b) return;
+  try { localStorage.setItem('theme', b.dataset.themeSet); } catch (err) {}
+  applyTheme(b.dataset.themeSet);
+});
+applyTheme(theme);
